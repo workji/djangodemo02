@@ -2,11 +2,13 @@
 {% block content %}
 <h1>Add Book</h1>
 
-{% if errors %}
+{% if form_data.errors %}
 <div style="color:red;">
   <ul>
-  {% for error in errors %}
-    <li>{{ error }}</li>
+  {% for field, errors in form_data.errors.items() %}
+    {% for error in errors %}
+      <li>{{ field }}: {{ error }}</li>
+    {% endfor %}
   {% endfor %}
   </ul>
 </div>
@@ -16,15 +18,24 @@
   <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
   <p>
     <label>Title:</label>
-    <input type="text" name="title" value="{{ form_data.title }}" maxlength="200" required>
+    <input type="text" name="title" value="{{ form_data.title.value() | default('') }}" maxlength="200" required>
+      {% if form_data.title.errors %}
+        <span style="color:red;">{{ form_data.title.errors.0 }}</span>
+      {% endif %}
   </p>
   <p>
     <label>Author:</label>
-    <input type="text" name="author" value="{{ form_data.author }}" maxlength="100" required>
+    <input type="text" name="author" value="{{ form_data.author.value() | default('') }}" maxlength="100" required>
+      {% if form_data.author.errors %}
+        <span style="color:red;">{{ form_data.author.errors.0 }}</span>
+      {% endif %}
   </p>
   <p>
     <label>Published Date:</label>
-    <input type="date" name="published_date" value="{{ form_data.published_date }}">
+    <input type="date" name="published_date" value="{{ form_data.published_date.value() | default('') }}">
+      {% if form_data.published_date.errors %}
+        <span style="color:red;">{{ form_data.published_date.errors.0 }}</span>
+      {% endif %}
   </p>
   <button type="submit">Create</button>
 </form>
